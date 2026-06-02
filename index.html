@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FinView — Personal Finance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">₹</span>
+      <span class="logo-text">Fin<strong>View</strong></span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">◈</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="expenses">
+        <span class="nav-icon">◉</span> Expenses
+      </a>
+      <a href="#" class="nav-item" data-page="budget">
+        <span class="nav-icon">◎</span> Budget
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <span class="nav-icon">◫</span> Analytics
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">DJ</div>
+        <div class="user-info">
+          <span class="user-name">Dhruv Jain</span>
+          <span class="user-role">Personal</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger">&#9776;</button>
+        <div class="page-title">
+          <h1 id="pageHeading">Dashboard</h1>
+          <span id="pageSubtitle">June 2025 · Personal Finance Overview</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="month-selector">
+          <button class="month-btn" id="prevMonth">&#8249;</button>
+          <span id="currentMonth">June 2025</span>
+          <button class="month-btn" id="nextMonth">&#8250;</button>
+        </div>
+        <button class="add-btn" id="openModal">+ Add Expense</button>
+      </div>
+    </header>
+
+    <!-- PAGE: DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+
+      <!-- KPI CARDS -->
+      <section class="kpi-grid">
+        <div class="kpi-card income">
+          <div class="kpi-label">Monthly Income</div>
+          <div class="kpi-value" id="kpi-income">₹0</div>
+          <div class="kpi-sub">+8.2% vs last month</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="kpi-card spent">
+          <div class="kpi-label">Total Spent</div>
+          <div class="kpi-value" id="kpi-spent">₹0</div>
+          <div class="kpi-sub" id="kpi-spent-pct">0% of income</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" id="spent-bar" style="width:0%"></div></div>
+        </div>
+        <div class="kpi-card savings">
+          <div class="kpi-label">Savings</div>
+          <div class="kpi-value" id="kpi-savings">₹0</div>
+          <div class="kpi-sub" id="kpi-savings-pct">0% saved</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" id="savings-bar" style="width:0%"></div></div>
+        </div>
+        <div class="kpi-card txns">
+          <div class="kpi-label">Transactions</div>
+          <div class="kpi-value" id="kpi-txns">0</div>
+          <div class="kpi-sub">This month</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:60%"></div></div>
+        </div>
+      </section>
+
+      <!-- MIDDLE ROW -->
+      <section class="mid-grid">
+
+        <!-- CATEGORY BREAKDOWN -->
+        <div class="card category-card">
+          <div class="card-header">
+            <span class="card-title">Category Breakdown</span>
+            <span class="card-badge">Monthly</span>
+          </div>
+          <div class="donut-wrap">
+            <canvas id="donutChart" width="220" height="220"></canvas>
+            <div class="donut-center">
+              <span id="donut-total">₹0</span>
+              <small>spent</small>
+            </div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <!-- MONTHLY TREND -->
+        <div class="card trend-card">
+          <div class="card-header">
+            <span class="card-title">Monthly Trend</span>
+            <span class="card-badge">6 months</span>
+          </div>
+          <canvas id="trendChart" width="100%" height="220"></canvas>
+        </div>
+
+      </section>
+
+      <!-- RECENT TRANSACTIONS -->
+      <section class="card txn-card">
+        <div class="card-header">
+          <span class="card-title">Recent Transactions</span>
+          <div class="txn-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Food">Food</button>
+            <button class="filter-btn" data-filter="Transport">Transport</button>
+            <button class="filter-btn" data-filter="Entertainment">Fun</button>
+          </div>
+        </div>
+        <div class="txn-list" id="txnList">
+          <div class="empty-state">No transactions yet. Add one above ↑</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PAGE: EXPENSES -->
+    <div class="page" id="page-expenses">
+      <section class="card full-card">
+        <div class="card-header">
+          <span class="card-title">All Expenses</span>
+          <input class="search-input" id="searchInput" type="text" placeholder="Search transactions..."/>
+        </div>
+        <div class="txn-list" id="allTxnList"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: BUDGET -->
+    <div class="page" id="page-budget">
+      <section class="budget-grid" id="budgetGrid"></section>
+    </div>
+
+    <!-- PAGE: ANALYTICS -->
+    <div class="page" id="page-analytics">
+      <section class="analytics-grid">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Spending by Day of Week</span></div>
+          <canvas id="weekChart" height="220"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Top Categories This Month</span></div>
+          <canvas id="barChart" height="220"></canvas>
+        </div>
+        <div class="card full-analytics">
+          <div class="card-header"><span class="card-title">Daily Spending Heatmap</span></div>
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ADD EXPENSE MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Add Expense</span>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Description</label>
+          <input type="text" id="expDesc" placeholder="e.g. Lunch at Cafe"/>
+        </div>
+        <div class="form-row">
+          <label>Amount (₹)</label>
+          <input type="number" id="expAmount" placeholder="0.00"/>
+        </div>
+        <div class="form-row">
+          <label>Category</label>
+          <select id="expCategory">
+            <option value="Food">🍔 Food</option>
+            <option value="Transport">🚌 Transport</option>
+            <option value="Entertainment">🎬 Entertainment</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Health">💊 Health</option>
+            <option value="Education">📚 Education</option>
+            <option value="Utilities">⚡ Utilities</option>
+            <option value="Other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Date</label>
+          <input type="date" id="expDate"/>
+        </div>
+        <button class="submit-btn" id="submitExp">Add Expense</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
